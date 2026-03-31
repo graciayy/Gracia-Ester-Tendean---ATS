@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dosen – Teknik Elektro POLIMDO</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,34,68,0.7);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(32px); opacity: 0; }
+      to   { transform: translateY(0);   opacity: 1; }
+    }
+
+    .modal-header {
+      background: var(--grad-hero);
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,0.28); }
+
+    .modal-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: linear-gradient(135deg, #c7dcff, #a0c4ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .modal-name h3 {
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .modal-name span {
+      font-size: 13px;
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .modal-body { padding: 32px; }
+
+    .modal-info-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-info-row .mir-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #f0f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .modal-info-row .mir-text strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-light);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .modal-info-row .mir-text span {
+      font-size: 14px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .modal-matkul-list {
+      margin-top: 20px;
+    }
+
+    .modal-matkul-list h4 {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary-mid);
+      margin-bottom: 12px;
+    }
+
+    .modal-matkul-list ul { list-style: none; }
+
+    .modal-matkul-list ul li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .modal-matkul-list ul li:last-child { border-bottom: none; }
+
+    .modal-matkul-list ul li::before {
+      content: '⚡';
+      font-size: 14px;
+    }
+
+    .modal-matkul-list ul li a {
+      color: var(--primary-mid);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--grad-primary);
+      color: var(--white);
+      border-color: transparent;
+    }
+
+    
+    .note-box {
+      background: linear-gradient(135deg, #fff8e6, #fff3cc);
+      border: 1px solid #ffe49a;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      color: #7a5800;
+    }
+
+    .note-box strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">⚡</div>
+      <div class="nav-brand-text">
+        <span>Teknik Elektro</span>
+        <span>Politeknik Negeri Manado</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="Matakuliah.html">Mata Kuliah</a>
+      <a href="dosen.html" class="active">Dosen</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <span>›</span>
+      <span>Dosen</span>
+    </div>
+    <h1>👨‍🏫 Profil Dosen Semester 4</h1>
+    <p>Tim pengajar profesional dan berpengalaman di Jurusan Teknik Elektro POLIMDO</p>
+  </div>
+</div>
+
+<section class="section bg-off">
+  <div class="section-inner">
+
+    
+    <div class="dosen-grid" id="dosenGrid">
+
+      <div class="dosen-card" onclick="openModal('d1')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Irfiani Bakri, S.Pd. M.Hum</h4>
+          <span class="matkul-tag">Bahasa Inggris</span>
+        </div>
+      </div>
+
+      <div class="dosen-card" onclick="openModal('d2')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Riecky Pockoel, ST. MT</h4>
+          <span class="matkul-tag">Interaksi Manusia</span>
+        </div>
+      </div>
+
+      <div class="dosen-card" onclick="openModal('d3')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Maksy Sendiang, SST. MIT</h4>
+          <span class="matkul-tag">Serat Optik</span>
+        </div>
+      </div>
+
+      <div class="dosen-card" onclick="openModal('d4')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Steven Johny Runtuwene, SST. M.Eng</h4>
+          <span class="matkul-tag">Serat Optik</span>
+          <span class="matkul-tag">Sem 4</span>
+        </div>
+      </div>
+
+      <div class="dosen-card" onclick="openModal('d5')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Hosea Kaunang, SE. MT</h4>
+          <span class="matkul-tag">Pemrograman Web</span>
+        </div>
+      </div>
+
+      <div class="dosen-card" onclick="openModal('d6')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Alfrets Septy Wauran, ST. M.Kom</h4>
+          <span class="matkul-tag">Basis Data 2</span>
+        </div>
+      </div>
+
+      <div class="dosen-card" onclick="openModal('d7')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Fitria Claudya Lahinta, SST. MT</h4>
+          <span class="matkul-tag">Workshop Administrasi & Manajemen Jaringan</span>
+        </div>
+      </div>
+
+      <div class="dosen-card" onclick="openModal('d8')">
+        <div class="dosen-photo">
+          <span class="dosen-photo-placeholder">👤</span>
+        </div>
+        <div class="dosen-info">
+          <h4>Herry Setiawan Langi, SST. M.T</h4>
+          <span class="matkul-tag">Design Pengalaman Pengguna</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="section-inner">
+    <p class="section-label">Mata Kuliah Semester 4</p>
+    <h2 class="section-title">Daftar Mata Kuliah <span>& Pengampu</span></h2>
+    <div class="divider"></div>
+    <p style="font-size:14px;color:var(--text-mid);margin-bottom:28px;">
+      Berikut adalah daftar mata kuliah Semester 4 dengan dosen pengampunya.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Kode MK</th>
+            <th>Nama Mata Kuliah</th>
+            <th>Semester</th>
+            <th>SKS</th>
+            <th>Dosen Pengampu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>INF401</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Bahasa Inggris Teknik 4</a></td>
+            <td><span class="badge badge-wajib">Sem 4</span></td>
+            <td>2</td>
+            <td>Irfiani Bakri, S.Pd. M.Hum</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>INF402</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Interaksi Manusia dan Komputer</a></td>
+            <td><span class="badge badge-wajib">Sem 4</span></td>
+            <td>3</td>
+            <td>Riecky Pockoel, ST. MT</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>INF403</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Serat Optik</a></td>
+            <td><span class="badge badge-wajib">Sem 4</span></td>
+            <td>3</td>
+            <td>Maksy Sendiang, SST. MIT</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>INF404</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Serat Optik (Praktikum)</a></td>
+            <td><span class="badge badge-lab">Sem 4</span></td>
+            <td>2</td>
+            <td>Steven Johny Runtuwene, SST. M.Eng</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>INF405</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Pemrograman Web</a></td>
+            <td><span class="badge badge-wajib">Sem 4</span></td>
+            <td>3</td>
+            <td>Hosea Kaunang, SE. MT</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>INF406</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Basis Data 2</a></td>
+            <td><span class="badge badge-wajib">Sem 4</span></td>
+            <td>3</td>
+            <td>Alfrets Septy Wauran, ST. M.Kom</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>INF407</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Workshop Administrasi & Manajemen Jaringan</a></td>
+            <td><span class="badge badge-wajib">Sem 4</span></td>
+            <td>3</td>
+            <td>Fitria Claudya Lahinta, SST. MT</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>INF408</td>
+            <td><a href="Matakuliah.html" style="color:var(--primary-mid);font-weight:700;">Desain Pengalaman Pengguna</a></td>
+            <td><span class="badge badge-wajib">Sem 4</span></td>
+            <td>3</td>
+            <td>Herry Setiawan Langi, SST. M.T</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-icon">📚</div>
+    <div class="cta-text">
+      <h3>Ingin tahu mata kuliah lengkap per semester?</h3>
+      <p>Lihat seluruh kurikulum Teknik Elektro POLIMDO di halaman Mata Kuliah</p>
+    </div>
+    <a href="Matakuliah.html" class="btn btn-accent" style="flex-shrink:0;">Lihat Mata Kuliah</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>⚡ Teknik Elektro – POLIMDO</h3>
+        <p>Jurusan Teknik Elektro, Politeknik Negeri Manado. Jl. Politeknik, Buha, Mapanget, Manado, Sulawesi Utara.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="index.html">🏠 Beranda</a></li>
+          <li><a href="Matakuliah.html">📚 Mata Kuliah</a></li>
+          <li><a href="dosen.html">👨‍🏫 Dosen</a></li>
+          <li><a href="index.html#kalender">📅 Kalender</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📞 (0431) 812218</a></li>
+          <li><a href="#">📧 elektro@polimdo.ac.id</a></li>
+          <li><a href="#">🌐 www.polimdo.ac.id</a></li>
+          <li><a href="#">📍 Manado, Sulawesi Utara</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Teknik Elektro – Politeknik Negeri Manado. Hak cipta dilindungi.</span>
+      <span>Dibuat dengan ❤️ untuk mahasiswa</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  
+  const dosenData = {
+    d1: {
+      name: 'Irfiani Bakri, S.Pd. M.Hum',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Pendidikan',
+      keahlian: 'Bahasa Inggris Teknik',
+      email: 'irfiani@polimdo.ac.id',
+      matkul: ['Bahasa Inggris Teknik 4 (Semester 4) - Rabu 13.00-14.40'],
+    },
+    d2: {
+      name: 'Riecky Pockoel, ST. MT',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Teknik',
+      keahlian: 'Interaksi Manusia Komputer',
+      email: 'riecky@polimdo.ac.id',
+      matkul: ['Interaksi Manusia dan Komputer (Semester 4) - Selasa 13.00-18.15'],
+    },
+    d3: {
+      name: 'Maksy Sendiang, SST. MIT',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Teknik',
+      keahlian: 'Jaringan & Optik',
+      email: 'maksy@polimdo.ac.id',
+      matkul: ['Serat Optik (Semester 4) - Jumat 18.45-20.25'],
+    },
+    d4: {
+      name: 'Steven Johny Runtuwene, SST. M.Eng',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Teknik',
+      keahlian: 'Jaringan & Optik',
+      email: 'steven@polimdo.ac.id',
+      matkul: ['Serat Optik (Semester 4)'],
+    },
+    d5: {
+      name: 'Hosea Kaunang, SE. MT',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Sistem Informasi',
+      keahlian: 'Pemrograman & Web',
+      email: 'hosea@polimdo.ac.id',
+      matkul: ['Pemrograman/Web (Semester 4)'],
+    },
+    d6: {
+      name: 'Alfrets Septy Wauran, ST. M.Kom',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Teknik Komputer',
+      keahlian: 'Basis Data',
+      email: 'alfrets@polimdo.ac.id',
+      matkul: ['Praktikum Basis Data 1 (Semester 3)', 'Praktikum Basis Data 2 (Semester 4)', 'Basis Data 2 (Semester 4) - Kamis 13.00-20.25'],
+    },
+    d7: {
+      name: 'Fitria Claudya Lahinta, SST. MT',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Teknik',
+      keahlian: 'Administrasi Jaringan',
+      email: 'fitria@polimdo.ac.id',
+      matkul: ['Workshop Administrasi & Manajemen Jaringan (Semester 4) - Rabu 16.35-20.25'],
+    },
+    d8: {
+      name: 'Herry Setiawan Langi, SST. M.T',
+      nidn: '[0000000000]',
+      title: 'Dosen — Teknik Informatika',
+      pendidikan: 'S2 Teknik',
+      keahlian: 'UX/UI Design',
+      email: 'herry@polimdo.ac.id',
+      matkul: ['Desain Pengalaman Pengguna (Semester 4) - Rabu 14.40-18.35'],
+    },
+  };
+
+  function openModal(id) {
+    const d = dosenData[id];
+    if (!d) return;
+    document.getElementById('mName').textContent = d.name;
+    document.getElementById('mTitle').textContent = d.title;
+    document.getElementById('mNidn').textContent = d.nidn;
+    document.getElementById('mPendidikan').textContent = d.pendidikan;
+    document.getElementById('mKeahlian').textContent = d.keahlian;
+    document.getElementById('mEmail').textContent = d.email;
+    document.getElementById('mMatkul').innerHTML = d.matkul.map(mk =>
+      `<li><a href="Matakuliah.html">${mk}</a></li>`
+    ).join('');
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function filterDosen(bidang, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.dosen-card').forEach(card => {
+      if (bidang === 'semua') {
+        card.style.display = '';
+      } else {
+        const b = card.getAttribute('data-bidang') || '';
+        card.style.display = b.includes(bidang) ? '' : 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teknik Elektro – Politeknik Negeri Manado</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+
+    
+    .quote-section {
+      background: var(--white);
+      padding: 80px 24px;
+    }
+
+    .quote-wrap {
+
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .quote-text .tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--primary-mid);
+      margin-bottom: 14px;
+    }
+
+    .quote-text blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      color: var(--text-dark);
+      font-style: italic;
+      line-height: 1.35;
+      margin-bottom: 28px;
+    }
+
+    .quote-text blockquote span { color: var(--primary-mid); }
+
+    .quote-sig { font-size: 13px; color: var(--text-mid); }
+    .quote-sig strong { display: block; font-size: 15px; color: var(--text-dark); font-weight: 800; }
+
+    .quote-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 180px 180px;
+      gap: 12px;
+    }
+
+    .qi {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: linear-gradient(135deg, #c7dcff, #a0c4ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    .qi:first-child {
+      grid-row: span 2;
+      background: linear-gradient(135deg, #1a3a6b, #2358a8);
+      font-size: 72px;
+    }
+
+    @media(max-width:768px) {
+      .quote-wrap { grid-template-columns: 1fr; }
+      .quote-images { display: none; }
+    }
+
+    
+    .cal-table {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cal-table table { font-size: 14px; }
+
+    .cal-month {
+      background: var(--grad-primary);
+      color: var(--white);
+      padding: 12px 20px;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      grid-column: 1/-1;
+    }
+
+    
+    .info-list {
+      margin-top: 24px;
+    }
+
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-list li:last-child { border-bottom: none; }
+
+    .info-list .il-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e3f0ff, #c7dcff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .info-list .il-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .info-list .il-text span {
+      font-size: 13px;
+      color: var(--text-mid);
+    }
+
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-content { animation: fadeUp 0.8s ease forwards; }
+    .hero-badges  { animation: fadeUp 0.9s 0.2s ease both; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">⚡</div>
+      <div class="nav-brand-text">
+        <span>Teknik Elektro</span>
+        <span>Politeknik Negeri Manado</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="Matakuliah.html">Mata Kuliah</a>
+      <a href="dosen.html">Dosen</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="hero-eyebrow">⚡ PEMBERITAHUAN 4 TI 6</p>
+      <h1>Selamat Datang di<br><span>Teknik Elektro</span></h1>
+      <p>Portal pemberitahuan mahasiswa 4 TI 6</p> 
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="Matakuliah.html" class="btn btn-accent">📚 Lihat Mata Kuliah</a>
+        <a href="dosen.html" class="btn btn-outline">👨‍🏫 Profil Dosen</a>
+      </div>
+</section>
+
+<div style="padding:0 24px;">
+  <div class="card-strip">
+    <a href="index.html#kalender" class="strip-card">
+      <div class="icon">📅</div>
+      <div class="sc-text">
+        <span>Kalender</span>
+        <small>Akademik</small>
+      </div>
+    </a>
+    <a href="Matakuliah.html" class="strip-card">
+      <div class="icon">📖</div>
+      <div class="sc-text">
+        <span>Kurikulum</span>
+        <small>Mata Kuliah</small>
+      </div>
+    </a>
+    <a href="dosen.html" class="strip-card">
+      <div class="icon">🎓</div>
+      <div class="sc-text">
+        <span>Profil</span>
+        <small>Dosen Pengampu</small>
+      </div>
+    </a>
+  </div>
+</div>
+
+<section class="quote-section">
+  <div class="quote-wrap">
+    <div class="quote-text">
+      <p class="tag">Visi Jurusan Teknik Elektro</p>
+      <blockquote>
+        "Pendidikan adalah senjata paling <span>ampuh</span> untuk mengubah dunia."
+      </blockquote>
+      <p class="quote-sig">
+        <strong>Jurusan Teknik Elektro</strong>
+        Politeknik Negeri Manado — Terakreditasi B, BAN-PT
+      </p>
+
+<section class="section bg-off">
+  <div class="section-inner">
+    <div class="text-center">
+      <p class="section-label">Keunggulan Kami</p>
+      <h2 class="section-title">Kami Percaya pada <span>Masa Depan</span> Mahasiswa</h2>
+      <div class="divider center"></div>
+      <p class="section-desc" style="margin:0 auto;">
+        Mahasiswa kami berbakat, pekerja keras, dan penuh ide kreatif. Kami mendampingi mereka
+        untuk mewujudkan potensi terbaik di bidang teknologi elektro.
+      </p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="fc-icon">⚡</div>
+        <h4>Laboratorium Modern</h4>
+        <p>Fasilitas lab lengkap untuk praktikum sistem kelistrikan, PLC, dan elektronika analog/digital.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">🏆</div>
+        <h4>Dosen Berpengalaman</h4>
+        <p>Tim pengajar bersertifikasi dengan pengalaman industri dan akademik yang kuat di bidangnya.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">🎓</div>
+        <h4>Lulusan Siap Kerja</h4>
+        <p>Kurikulum berbasis industri memastikan kompetensi yang sesuai kebutuhan dunia kerja nyata.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">🤝</div>
+        <h4>Mitra Industri</h4>
+        <p>Kerjasama dengan perusahaan mitra untuk magang dan penempatan kerja lulusan terbaik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-icon">🏅</div>
+    <div class="cta-text">
+      <h3>Mahasiswa Kami Berbakat, Bersemangat, dan Penuh Ide Inovatif.</h3>
+      <p>Bergabunglah dan wujudkan karirmu bersama Teknik Elektro POLIMDO</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" id="kalender">
+  <div class="section-inner">
+    <div class="two-col">
+      <div>
+        <p class="section-label">Jadwal Penting</p>
+        <h2 class="section-title">Kalender <span>Akademik</span></h2>
+        <div class="divider"></div>
+        <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">
+          Pastikan kamu tidak melewatkan tanggal-tanggal penting dalam perjalanan akademikmu
+          di Jurusan Teknik Elektro.
+        </p>
+        <ul class="info-list">
+          <li>
+            <div class="il-icon">📝</div>
+            <div class="il-text">
+              <strong>Assesmen Tengah Semester (ATS)</strong>
+              <span>30-31 Maret, 1,2,6 April 2026</span>
+            </div>
+          </li>
+          <li>
+            <div class="il-icon">🎯</div>
+            <div class="il-text">
+              <strong>Assesmen Akhir Semester (AAS)</strong>
+              <span>22 - 26 Juni 2026</span>
+            </div>
+          </li>
+          <li>
+            <div class="il-icon">🔬</div>
+            <div class="il-text">
+              <strong>Praktik Kerja Lapangan (PKL)</strong>
+              <span>Januari - Juni 2026</span>
+            </div>
+          </li>
+          <li>
+            <div class="il-icon">🎓</div>
+            <div class="il-text">
+              <strong>Yudisium Semester Genap</strong>
+              <span>03 Juli 2026</span>
+            </div>
+          </li>
+          <li>
+            <div class="il-icon">📅</div>
+            <div class="il-text">
+              <strong>Semester Antara</strong>
+              <span>12 Januari - 12 Maret 2026</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="cal-table table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kegiatan</th>
+                <th>Bulan</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4" class="cal-month">Semester Genap 2025/2026</td></tr>
+              <tr>
+                <td>1</td>
+                <td>Pembayaran UKT Semester Genap</td>
+                <td>20 Des - 12 Jan</td>
+                <td><span class="badge badge-wajib">Wajib</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Pembayaran UKT Semester Antara</td>
+                <td>07 Jan - 07 Feb</td>
+                <td><span class="badge badge-wajib">Wajib</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Semester Antara</td>
+                <td>12 Jan - 12 Mar</td>
+                <td><span class="badge badge-pilihan">Antara</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Yudisium Semester Antara</td>
+                <td>17 Maret 2026</td>
+                <td><span class="badge badge-lab">Yudisium</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Awal Perkuliahan Semester Genap</td>
+                <td>19 Januari 2026</td>
+                <td><span class="badge badge-wajib">Wajib</span></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>PKL Semester Genap</td>
+                <td>Jan - Jun 2026</td>
+                <td><span class="badge badge-pilihan">Magang</span></td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Pacan Cut Akademik</td>
+                <td>Jan - Mar 2026</td>
+                <td><span class="badge badge-pilihan">Penting</span></td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Assesmen Tengah Semester (ATS)</td>
+                <td>30-31 Mar, 1,2,6 Apr</td>
+                <td><span class="badge badge-lab">Ujian</span></td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>Kompetensori</td>
+                <td>15 - 19 Juni 2026</td>
+                <td><span class="badge badge-lab">Ujian</span></td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>Assesmen Akhir Semester (AAS)</td>
+                <td>22 - 26 Juni 2026</td>
+                <td><span class="badge badge-lab">Ujian</span></td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>Input Nilai Akhir oleh Akademik</td>
+                <td>27 - 29 Juni 2026</td>
+                <td><span class="badge badge-pilihan">Admin</span></td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>Pre Yudisium (Jurusan)</td>
+                <td>01 Juli 2026</td>
+                <td><span class="badge badge-lab">Yudisium</span></td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>Yudisium Institusi</td>
+                <td>03 Juli 2026</td>
+                <td><span class="badge badge-lab">Yudisium</span></td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td>Penetapan Serat Hasil Yudisium</td>
+                <td>06 Juli 2026</td>
+                <td><span class="badge badge-lab">Yudisium</span></td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td>Pembayaran UKT Semester Gasal On Going</td>
+                <td>06 Jul - 06 Agu</td>
+                <td><span class="badge badge-wajib">Wajib</span></td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td>Pembayaran UKT Semester Antara</td>
+                <td>06 Jul - 06 Agu</td>
+                <td><span class="badge badge-wajib">Wajib</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>⚡ Teknik Elektro – POLIMDO</h3>
+        <p>Jurusan Teknik Elektro, Politeknik Negeri Manado. Jl. Politeknik, Buha, Mapanget, Manado, Sulawesi Utara.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="index.html">🏠 Beranda</a></li>
+          <li><a href="Matakuliah.html">📚 Mata Kuliah</a></li>
+          <li><a href="dosen.html">👨‍🏫 Dosen</a></li>
+          <li><a href="index.html#kalender">📅 Kalender</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📞 (0431) 812218</a></li>
+          <li><a href="#">📧 elektro@polimdo.ac.id</a></li>
+          <li><a href="#">🌐 www.polimdo.ac.id</a></li>
+          <li><a href="#">📍 Manado, Sulawesi Utara</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Teknik Elektro – Politeknik Negeri Manado. Hak cipta dilindungi.</span>
+      <span>Dibuat dengan ❤️ untuk mahasiswa</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
